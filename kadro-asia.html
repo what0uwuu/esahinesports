@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asia Kadrosu | E-ŞAHİN ESPORTS</title>
+  <style>
+    :root {
+      --bg-main: #050508;
+      --bg-card: #0c0c14;
+      --neon-red: #ff1e56;
+      --neon-blue: #00f0ff;
+      --neon-purple: #9d00ff;
+      --neon-yellow: #ffe600;
+      --crimson-glow: rgba(255, 30, 86, 0.45);
+      --blue-glow: rgba(0, 240, 255, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --font-display: "Bahnschrift", "DIN Alternate", "Impact", system-ui, sans-serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #050508 0%, #150422 30%, #041220 60%, #20040e 90%, #050508 100%);
+      background-size: 300% 300%;
+      animation: flameBackground 12s ease infinite;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes flameBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 18px 0;
+      background: rgba(8, 8, 14, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; }
+    .btn-back {
+      background: var(--bg-card);
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+    .btn-back:hover {
+      background: var(--neon-blue);
+      color: #000;
+      box-shadow: 0 0 25px var(--blue-glow);
+    }
+
+    .header-box { padding: 54px 0 42px; text-align: center; }
+    .tag { font-family: var(--font-mono); font-size: 12px; color: var(--neon-yellow); letter-spacing: 0.24em; display: block; margin-bottom: 8px; text-shadow: 0 0 12px rgba(255, 230, 0, 0.6); }
+    .title { 
+      font-family: var(--font-display); 
+      font-size: clamp(34px, 5vw, 54px); 
+      font-weight: 800; 
+      text-transform: uppercase; 
+      letter-spacing: 0.02em; 
+      background: linear-gradient(90deg, #ff1e56, #00f0ff, #ffe600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 5px 25px rgba(255, 30, 86, 0.3);
+    }
+    .hint { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+      padding-bottom: 90px;
+    }
+
+    .flip-card {
+      perspective: 1200px;
+      height: 410px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-card:nth-child(5),
+    .flip-card:nth-child(6) {
+      grid-column: span 2;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.is-flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-front, .card-back {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .flip-card:hover .card-front {
+      border-color: var(--neon-red);
+      box-shadow: 0 0 30px var(--crimson-glow);
+    }
+
+    .card-front {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #050508;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .anon {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(157, 0, 255, 0.3), #050508 75%);
+    }
+    .anon svg { width: 140px; height: 140px; fill: rgba(255, 255, 255, 0.85); }
+
+    .name-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 18px 10px 20px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.9) 55%, rgba(5, 5, 8, 0.98) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .nick {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      text-align: center;
+      color: #fff;
+      text-shadow: 0 0 12px var(--neon-red), 0 0 25px var(--neon-purple);
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      border: 2px solid var(--neon-blue);
+      background: #050508;
+      box-shadow: 0 0 35px var(--blue-glow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .back-nick {
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--neon-blue);
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    .age-badge {
+      background: linear-gradient(135deg, var(--neon-purple), var(--neon-red));
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 12px rgba(157, 0, 255, 0.5);
+    }
+
+    .bio-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--neon-yellow);
+      margin-top: 12px;
+      display: block;
+    }
+
+    .bio-text {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      margin-top: 8px;
+    }
+
+    .tournaments-list {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 8px;
+    }
+    .tournaments-list strong { color: #fff; font-family: var(--font-mono); font-size: 11px; display: block; margin-bottom: 3px; }
+
+    .back-footer {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--neon-blue);
+      text-align: right;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 1024px) {
+      .roster-grid { grid-template-columns: repeat(2, 1fr); }
+      .flip-card:nth-child(5), .flip-card:nth-child(6) { grid-column: span 1; }
+    }
+    @media (max-width: 600px) {
+      .roster-grid { 
+        grid-template-columns: 1fr; 
+        max-width: 360px; 
+        margin: 0 auto; 
+      }
+      .flip-card {
+        height: auto;
+        aspect-ratio: 3 / 4;
+      }
+      .card-back { padding: 18px; }
+      .bio-text { font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="btn-back">← ANA SAYFAYA DÖN</a>
+      <span style="font-family:var(--font-display); font-weight:800; font-size:20px; color:#fff;">E-ŞAHİN <span style="color:var(--neon-red);">ESPORTS</span></span>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-box">
+      <span class="tag">// PUBG MOBILE AKTİF ROSTER</span>
+      <h1 class="title">ASIA KADROSU</h1>
+      <p class="hint">Yaş, özgeçmiş ve katıldığı turnuvaları görmek için kartların üzerine tıklayın.</p>
+    </div>
+
+    <div class="roster-grid" id="grid"></div>
+  </div>
+
+  <script>
+    const players = [
+      {
+        nick: 'GODLESS',
+        age: 21,
+        img: 'asiaoyuncu1.png',
+        role: 'Asia IGL',
+        bio: 'Asia bölgesinin yüksek tempolu oyun stiline hakim, daire rotasyonlarında usta takım kaptanı.',
+        tournaments: '• Asia Pro League Sezon 1 (5.)\n• PMSL Asia Qualifier'
+      },
+      {
+        nick: 'APEX',
+        age: 19,
+        img: 'asiaoyuncu2.png',
+        role: 'Fragger',
+        bio: 'Hızlı refleksleri ve birebir çatışma üstünlüğüyle ön cephe hücum oyuncusu.',
+        tournaments: '• Asia Pro League Sezon 1\n• Regional Scrims Şampiyonu'
+      },
+      {
+        nick: 'ICY',
+        age: 20,
+        img: 'asiaoyuncu3.png',
+        role: 'Fragger',
+        bio: 'Çok yönlü silah hakimiyeti ve takım içi senkronizasyonuyla öne çıkan Fragger.',
+        tournaments: '• Asia Pro League Sezon 1'
+      },
+      {
+        nick: 'COI',
+        age: 22,
+        img: 'asiaoyuncu4.png',
+        role: 'Fragger / Support',
+        bio: 'Agresif alan açma oyunları ve son daire çatışmalarındaki soğukkanlılığıyla bilinen oyuncu.',
+        tournaments: '• Asia Pro League Sezon 1'
+      },
+      {
+        nick: 'KOACH',
+        age: 25,
+        img: 'asiakoc.png',
+        role: 'Asia Antrenör',
+        bio: 'Asia meta analizleri ve takım içi taktiksel disiplinden sorumlu baş antrenör.',
+        tournaments: '• Tüm Asia Bölge Ligleri'
+      },
+      {
+        nick: 'MANAGER',
+        age: 24,
+        img: 'asiamenajer.png',
+        role: 'Asia Menajer',
+        bio: 'Asia bölgesindeki resmi turnuva operasyonları ve takım yönetiminden sorumlu menajer.',
+        tournaments: '• Uluslararası Operasyonlar'
+      }
+    ];
+
+    const anonSvg = `<div class="anon"><svg viewBox="0 0 240 240"><circle cx="120" cy="78" r="42"/><path d="M40 228 C40 168 76 142 120 142 C164 142 200 168 200 228 Z"/></svg></div>`;
+
+    document.getElementById('grid').innerHTML = players.map(p => `
+      <div class="flip-card" onclick="this.classList.toggle('is-flipped')">
+        <div class="flip-inner">
+          <div class="card-front">
+            <div class="photo-box">
+              <img src="${p.img}" alt="${p.nick}" onerror="this.outerHTML='${anonSvg}'" />
+              <div class="name-overlay">
+                <h3 class="nick">${p.nick}</h3>
+              </div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div>
+              <div class="back-header">
+                <span class="back-nick">${p.nick}</span>
+                <span class="age-badge">${p.age} YAŞ</span>
+              </div>
+              <span class="bio-tag">// ${p.role.toUpperCase()}</span>
+              <p class="bio-text">${p.bio}</p>
+              <div class="tournaments-list">
+                <strong>KATILDIĞI BAŞLICA TURNUVALAR:</strong>
+                <div style="white-space: pre-line;">${p.tournaments}</div>
+              </div>
+            </div>
+            <div class="back-footer">GERİ ÇEVİR ↻</div>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  </script>
+</body>
+</html>

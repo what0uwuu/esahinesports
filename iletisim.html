@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İletişim & Başvuru | E-ŞAHİN ESPORTS</title>
+  <style>
+    :root {
+      --bg-main: #050508;
+      --bg-card: #0c0c14;
+      --neon-red: #ff1e56;
+      --neon-blue: #00f0ff;
+      --neon-purple: #9d00ff;
+      --neon-yellow: #ffe600;
+      --crimson-glow: rgba(255, 30, 86, 0.45);
+      --blue-glow: rgba(0, 240, 255, 0.4);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --font-display: "Bahnschrift", "DIN Alternate", "Impact", system-ui, sans-serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #050508 0%, #150422 30%, #041220 60%, #20040e 90%, #050508 100%);
+      background-size: 300% 300%;
+      animation: flameBackground 12s ease infinite;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    @keyframes flameBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    .container { width: 100%; max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+      background: rgba(8, 8, 14, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; }
+    .btn-back {
+      background: var(--bg-card);
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+    .btn-back:hover {
+      background: var(--neon-blue);
+      color: #000;
+      box-shadow: 0 0 25px var(--blue-glow);
+    }
+
+    /* OVAL YUMUŞAK KENARLI TR/EN DİL SEÇENEK BUTONU */
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .lang-btn.active {
+      background: var(--neon-blue);
+      color: #050508;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+    .lang-btn:hover:not(.active) { color: #fff; }
+
+    .contact-section { padding: 72px 0 96px; }
+    .section-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--neon-yellow); display: block; margin-bottom: 8px; text-shadow: 0 0 10px rgba(255,230,0,0.4); }
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(32px, 4.5vw, 48px);
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff1e56, #00f0ff, #ffe600);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; margin-top: 24px; }
+    .info-row { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 12.5px; margin-top: 14px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+    
+    .form-box { background: var(--bg-card); border: 2px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px; box-shadow: 0 15px 40px rgba(0,0,0,0.6); transition: border-color 0.3s ease; }
+    .form-box:hover { border-color: rgba(0, 240, 255, 0.35); }
+    .form-group { margin-bottom: 20px; }
+    .input-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .field-label { display: block; font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.08em; }
+    .field-input { width: 100%; background: var(--bg-main); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 14px 16px; font-size: 14px; outline: none; transition: 0.25s; }
+    .field-input:focus { border-color: var(--neon-blue); box-shadow: 0 0 14px rgba(0,240,255,0.25); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-purple));
+      color: #fff;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 28px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 0 25px var(--crimson-glow);
+      transition: 0.25s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 35px var(--crimson-glow); }
+
+    @media (max-width: 1024px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .input-row-2 { grid-template-columns: 1fr; }
+      .form-box { padding: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="btn-back" data-tr="← ANA SAYFAYA DÖN" data-en="← BACK TO HOME">← ANA SAYFAYA DÖN</a>
+      
+      <div style="display:flex; align-items:center; gap:14px;">
+        <!-- OVAL TR / EN DİL BUTONU -->
+        <div class="lang-switcher">
+          <button type="button" id="btn-tr" onclick="setLanguage('tr')" class="lang-btn active">TR</button>
+          <button type="button" id="btn-en" onclick="setLanguage('en')" class="lang-btn">EN</button>
+        </div>
+        <span style="font-family:var(--font-display); font-weight:800; font-size:18px; color:#fff;">E-ŞAHİN <span style="color:var(--neon-red);">ESPORTS</span></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="container">
+      <span class="section-tag" data-tr="// İLETİŞİM &amp; KADRO BAŞVURUSU" data-en="// CONTACT &amp; ROSTER APPLICATION">// İLETİŞİM &amp; KADRO BAŞVURUSU</span>
+      <h1 class="section-title" data-tr="BİZİMLE İLETİŞİME GEÇ" data-en="GET IN TOUCH WITH US">BİZİMLE İLETİŞİME GEÇ</h1>
+
+      <div class="form-grid">
+        <div>
+          <p style="font-size:15px; color:var(--text-muted); line-height:1.7;" data-tr="Kadro denemeleri (Tryout), sponsorluk görüşmeleri veya kulübümüzle ilgili tüm sorularınız için sağdaki formu doldurarak yönetim ekibimize doğrudan ulaşabilirsiniz." data-en="For tryouts, sponsorship negotiations, or any questions regarding our club, you can reach out directly to our management team by filling out the form on the right.">
+            Kadro denemeleri (Tryout), sponsorluk görüşmeleri veya kulübümüzle ilgili tüm sorularınız için sağdaki formu doldurarak yönetim ekibimize doğrudan ulaşabilirsiniz.
+          </p>
+
+          <div style="margin-top:28px;">
+            <div class="info-row">
+              <span style="color:var(--text-dim);" data-tr="RESMİ E-POSTA" data-en="OFFICIAL EMAIL">RESMİ E-POSTA</span>
+              <span style="color:var(--neon-blue);">iletisim@esahinesports.com</span>
+            </div>
+            <div class="info-row">
+              <span style="color:var(--text-dim);" data-tr="AKTİF BÖLGELER" data-en="ACTIVE REGIONS">AKTİF BÖLGELER</span>
+              <span data-tr="TÜRKİYE &amp; ASIA" data-en="TURKEY &amp; ASIA">TÜRKİYE &amp; ASIA</span>
+            </div>
+            <div class="info-row">
+              <span style="color:var(--text-dim);" data-tr="KADROLAR" data-en="ROSTERS">KADROLAR</span>
+              <span>TR • ASIA • FUTURE</span>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <form onsubmit="handleForm(event)" class="form-box">
+            <div class="input-row-2">
+              <div>
+                <label class="field-label" data-tr="Adınız / Oyun İçi Nick" data-en="Name / In-Game Nick">Adınız / Oyun İçi Nick</label>
+                <input type="text" required placeholder="Adınız veya nickiniz" class="field-input" data-tr-placeholder="Adınız veya nickiniz" data-en-placeholder="Your name or nickname" />
+              </div>
+              <div>
+                <label class="field-label" data-tr="Discord / Instagram" data-en="Discord / Instagram">Discord / Instagram</label>
+                <input type="text" required placeholder="@kullaniciadi" class="field-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" data-tr="Başvuru / İletişim Konusu" data-en="Subject">Başvuru / İletişim Konusu</label>
+              <select class="field-input" id="subject-select">
+                <option value="tr" data-tr="PUBG Mobile Türkiye Kadrosu Başvurusu" data-en="PUBG Mobile Turkey Roster Application">PUBG Mobile Türkiye Kadrosu Başvurusu</option>
+                <option value="asia" data-tr="PUBG Mobile Asia Kadrosu Başvurusu" data-en="PUBG Mobile Asia Roster Application">PUBG Mobile Asia Kadrosu Başvurusu</option>
+                <option value="future" data-tr="PUBG Mobile Future Kadrosu Başvurusu" data-en="PUBG Mobile Future Roster Application">PUBG Mobile Future Kadrosu Başvurusu</option>
+                <option value="sponsor" data-tr="Sponsorluk &amp; İş Birliği" data-en="Sponsorship &amp; Partnership">Sponsorluk &amp; İş Birliği</option>
+                <option value="other" data-tr="Genel İletişim" data-en="General Inquiry">Genel İletişim</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" data-tr="Mesajınız &amp; Tecrübeleriniz" data-en="Message &amp; Experience">Mesajınız &amp; Tecrübeleriniz</label>
+              <textarea rows="5" required placeholder="Kendinizi, yaşınızı, rolünüzü veya mesajınızı buraya yazın..." class="field-input" data-tr-placeholder="Kendinizi, yaşınızı, rolünüzü veya mesajınızı buraya yazın..." data-en-placeholder="Write about yourself, your age, role, or message here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" data-tr="Mesajı Gönder" data-en="Send Message">Mesajı Gönder</button>
+            <p id="form-feedback" style="display:none; font-family:var(--font-mono); font-size:12.5px; color:#34d399; text-align:center; margin-top:16px;" data-tr="✓ Mesajınız E-Şahin Esports yönetim ekibine başarıyla iletildi." data-en="✓ Your message has been successfully delivered to E-Şahin Esports management.">
+              ✓ Mesajınız E-Şahin Esports yönetim ekibine başarıyla iletildi.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function handleForm(e) {
+      e.preventDefault();
+      document.getElementById('form-feedback').style.display = 'block';
+      e.target.reset();
+    }
+
+    function setLanguage(lang) {
+      document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-tr]').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (text) el.innerHTML = text;
+      });
+
+      document.querySelectorAll('[data-tr-placeholder]').forEach(el => {
+        const ph = el.getAttribute('data-' + lang + '-placeholder');
+        if (ph) el.setAttribute('placeholder', ph);
+      });
+    }
+  </script>
+</body>
+</html>
