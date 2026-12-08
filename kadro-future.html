@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Kadrosu | E-ŞAHİN ESPORTS</title>
+  <style>
+    :root {
+      --bg-main: #050508;
+      --bg-card: #0c0c14;
+      --neon-red: #ff1e56;
+      --neon-blue: #00f0ff;
+      --neon-purple: #9d00ff;
+      --neon-yellow: #ffe600;
+      --crimson-glow: rgba(255, 30, 86, 0.45);
+      --blue-glow: rgba(0, 240, 255, 0.4);
+      --purple-glow: rgba(157, 0, 255, 0.45);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.12);
+      --radius-pill: 999px;
+      --font-display: "Bahnschrift", "DIN Alternate", "Impact", system-ui, sans-serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      background-color: var(--bg-main);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(157, 0, 255, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(0, 240, 255, 0.18) 0%, transparent 45%),
+        linear-gradient(135deg, #050508 0%, #150422 30%, #041220 60%, #20040e 90%, #050508 100%);
+      background-size: 300% 300%;
+      animation: flameBackground 12s ease infinite;
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes flameBackground {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 20px; }
+
+    .topbar {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 16px 0;
+      background: rgba(8, 8, 14, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .btn-back {
+      background: var(--bg-card);
+      border: 1px solid var(--neon-blue);
+      color: var(--neon-blue);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      transition: 0.3s;
+      box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+    }
+    .btn-back:hover {
+      background: var(--neon-blue);
+      color: #000;
+      box-shadow: 0 0 25px var(--blue-glow);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .lang-btn.active {
+      background: var(--neon-blue);
+      color: #050508;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.4);
+    }
+    .lang-btn:hover:not(.active) { color: #fff; }
+
+    .header-box { padding: 48px 0 24px; text-align: center; }
+    .tag { font-family: var(--font-mono); font-size: 12px; color: var(--neon-yellow); letter-spacing: 0.24em; display: block; margin-bottom: 8px; text-shadow: 0 0 12px rgba(255, 230, 0, 0.6); }
+    .title { 
+      font-family: var(--font-display); 
+      font-size: clamp(34px, 5vw, 54px); 
+      font-weight: 800; 
+      text-transform: uppercase; 
+      letter-spacing: 0.02em; 
+      background: linear-gradient(135deg, #00f0ff 0%, #ffffff 50%, #ff1e56 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* MERAK UYANDIRAN BÜYÜK DUYURU BANNERI & KUM SAATİ */
+    .mystery-banner {
+      margin: 18px auto 44px;
+      padding: 36px 24px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(157, 0, 255, 0.16) 0%, rgba(12, 12, 20, 0.95) 50%, rgba(255, 30, 86, 0.16) 100%);
+      border: 2px solid var(--neon-purple);
+      box-shadow: 0 0 40px var(--purple-glow), inset 0 0 25px rgba(0, 240, 255, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hourglass-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: rgba(5, 5, 8, 0.85);
+      border: 1px solid var(--neon-yellow);
+      box-shadow: 0 0 22px rgba(255, 230, 0, 0.45);
+      margin-bottom: 16px;
+    }
+
+    .hourglass-icon {
+      font-size: 34px;
+      display: inline-block;
+      animation: flipHourglass 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255, 230, 0, 0.8));
+    }
+
+    @keyframes flipHourglass {
+      0%, 25% { transform: rotate(0deg); }
+      45%, 75% { transform: rotate(180deg); }
+      95%, 100% { transform: rotate(360deg); }
+    }
+
+    .mystery-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 16px var(--neon-purple), 0 0 30px var(--neon-blue);
+    }
+
+    .mystery-sub {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--neon-yellow);
+      letter-spacing: 0.18em;
+      margin-top: 10px;
+      text-transform: uppercase;
+      animation: pulseText 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    /* BOŞ KADRO KARTLARI */
+    .roster-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      padding-bottom: 90px;
+    }
+
+    .player-card {
+      position: relative;
+      height: 410px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #08080e;
+      border: 1px dashed rgba(0, 240, 255, 0.32);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    }
+
+    .player-card:hover {
+      border-color: var(--neon-purple);
+      border-style: solid;
+      box-shadow: 0 0 28px var(--purple-glow);
+      transform: translateY(-3px);
+    }
+
+    .player-card.open {
+      border-color: var(--neon-blue);
+      border-style: solid;
+      box-shadow: 0 0 32px var(--blue-glow);
+    }
+
+    .card-front {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .player-card.open .card-front {
+      visibility: hidden;
+    }
+
+    .empty-slot-box {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 40%, rgba(157, 0, 255, 0.16), #06060b 78%);
+      position: relative;
+    }
+
+    .anon-silhouette {
+      width: 135px;
+      height: 135px;
+      fill: rgba(255, 255, 255, 0.14);
+      filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.2));
+      margin-bottom: 14px;
+    }
+
+    .mystery-q {
+      position: absolute;
+      top: 38%;
+      font-family: var(--font-display);
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--neon-blue);
+      text-shadow: 0 0 18px var(--neon-blue);
+      opacity: 0.85;
+    }
+
+    .slot-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .name-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 28px 12px 18px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 5, 8, 0.9) 55%, rgba(5, 5, 8, 0.98) 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .nick {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.12em;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.75);
+      text-shadow: 0 0 12px var(--neon-purple);
+    }
+
+    /* ARKA GİZEM PANELİ */
+    .card-back {
+      display: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(165deg, #121022 0%, #06060b 100%);
+      padding: 24px;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    .player-card.open .card-back {
+      display: flex;
+    }
+
+    .back-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .back-nick {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--neon-yellow);
+    }
+
+    .age-badge {
+      background: rgba(157, 0, 255, 0.25);
+      border: 1px solid var(--neon-purple);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 11px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .back-center {
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .back-center p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      margin-top: 10px;
+    }
+
+    .back-footer {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--neon-blue);
+      text-align: right;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    @media (max-width: 1024px) {
+      .roster-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .roster-grid { 
+        grid-template-columns: 1fr; 
+        max-width: 360px; 
+        margin: 0 auto; 
+      }
+      .player-card {
+        height: auto;
+        aspect-ratio: 3 / 4;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="btn-back" data-tr="← ANA SAYFAYA DÖN" data-en="← BACK TO HOME">← ANA SAYFAYA DÖN</a>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="lang-switcher">
+          <button type="button" id="btn-tr" onclick="setLanguage('tr')" class="lang-btn active">TR</button>
+          <button type="button" id="btn-en" onclick="setLanguage('en')" class="lang-btn">EN</button>
+        </div>
+        <span style="font-family:var(--font-display); font-weight:800; font-size:18px; color:#fff;">E-ŞAHİN <span style="color:var(--neon-red);">ESPORTS</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-box">
+      <span class="tag" data-tr="// GELECEK NESİL AKADEMİ" data-en="// NEXT GENERATION ACADEMY">// GELECEK NESİL AKADEMİ</span>
+      <h1 class="title" data-tr="FUTURE KADROSU" data-en="FUTURE ROSTER">FUTURE KADROSU</h1>
+    </div>
+
+    <!-- MERAK UYANDIRAN BÜYÜK DUYURU & KUM SAATİ -->
+    <div class="mystery-banner">
+      <div class="hourglass-wrap">
+        <span class="hourglass-icon">⏳</span>
+      </div>
+      <h2 class="mystery-title" data-tr="KADROMUZ YAKINDA AÇIKLANACAKTIR" data-en="OUR ROSTER WILL BE ANNOUNCED SOON">KADROMUZ YAKINDA AÇIKLANACAKTIR</h2>
+      <p class="mystery-sub" data-tr="YENİ NESİL YETENEKLER SAHNEYE ÇIKMAK İÇİN HAZIRLANIYOR..." data-en="NEXT-GEN TALENTS ARE PREPARING TO TAKE THE STAGE...">YENİ NESİL YETENEKLER SAHNEYE ÇIKMAK İÇİN HAZIRLANIYOR...</p>
+    </div>
+
+    <!-- BOŞ KARTLAR -->
+    <div class="roster-grid" id="grid"></div>
+  </div>
+
+  <script>
+    let currentLang = 'tr';
+
+    const emptySlots = [
+      { role: { tr: 'OYUNCU SLOT #1', en: 'PLAYER SLOT #1' } },
+      { role: { tr: 'OYUNCU SLOT #2', en: 'PLAYER SLOT #2' } },
+      { role: { tr: 'OYUNCU SLOT #3', en: 'PLAYER SLOT #3' } },
+      { role: { tr: 'OYUNCU SLOT #4', en: 'PLAYER SLOT #4' } },
+      { role: { tr: 'ANTRENÖR SLOT', en: 'COACH SLOT' } },
+      { role: { tr: 'MENAJER SLOT', en: 'MANAGER SLOT' } }
+    ];
+
+    function toggleCard(cardEl) {
+      cardEl.classList.toggle('open');
+    }
+
+    function renderGrid() {
+      const soonNick = currentLang === 'tr' ? 'YAKINDA...' : 'COMING SOON...';
+      const lockedBadge = currentLang === 'tr' ? 'KİLİTLİ' : 'LOCKED';
+      const mysteryMsg = currentLang === 'tr'
+        ? 'Bu pozisyon için seçmeler ve hazırlık süreci devam ediyor. Kadromuz çok yakında duyurulacaktır.'
+        : 'Scouting and preparations are underway for this slot. Our roster will be revealed very soon.';
+      const closeLabel = currentLang === 'tr' ? 'KAPAT ✕' : 'CLOSE ✕';
+
+      document.getElementById('grid').innerHTML = emptySlots.map(slot => `
+        <div class="player-card" onclick="toggleCard(this)">
+          <div class="card-front">
+            <div class="empty-slot-box">
+              <span class="mystery-q">?</span>
+              <svg class="anon-silhouette" viewBox="0 0 240 240">
+                <circle cx="120" cy="78" r="42"/>
+                <path d="M40 228 C40 168 76 142 120 142 C164 142 200 168 200 228 Z"/>
+              </svg>
+              <span class="slot-badge">${slot.role[currentLang]}</span>
+              <div class="name-overlay">
+                <h3 class="nick">${soonNick}</h3>
+              </div>
+            </div>
+          </div>
+          <div class="card-back">
+            <div class="back-header">
+              <span class="back-nick">???</span>
+              <span class="age-badge">⏳ ${lockedBadge}</span>
+            </div>
+            <div class="back-center">
+              <div style="font-size:32px;">⏳</div>
+              <p>${mysteryMsg}</p>
+            </div>
+            <div class="back-footer">${closeLabel}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      document.querySelectorAll('[data-tr]').forEach(el => {
+        const text = el.getAttribute('data-' + lang);
+        if (text) el.innerHTML = text;
+      });
+
+      renderGrid();
+    }
+
+    renderGrid();
+  </script>
+</body>
+</html>
